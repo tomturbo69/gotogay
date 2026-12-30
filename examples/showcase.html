@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rendering showcase</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 14px/1.5 sans-serif; background: #f8fafc; color: #0f172a; }
+  h1 { margin: 0 0 16px; font-size: 24px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin: 0 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  section { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; overflow: hidden; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .box { width: 56px; height: 56px; background: #38bdf8; }
+  .tpl { display: grid; grid-template: "a a b" 30px "c d b" 30px / 1fr 1fr 2fr; gap: 6px; }
+  .tpl > * { background: #c7d2fe; border-radius: 4px; text-align: center; }
+  .scroll { height: 90px; overflow: auto; border: 1px solid #cbd5e1; padding: 6px; }
+  table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #cbd5e1; padding: 3px 8px; text-align: left; } th { background: #f1f5f9; }
+  input, select, textarea, button { font: inherit; margin: 2px 0; }
+</style>
+</head>
+<body>
+<h1>Rendering showcase</h1>
+<div class="grid">
+  <section><h2>Borders</h2><div class="row">
+    <div class="box" style="border-radius: 50%"></div><div class="box" style="border-radius: 20px 4px; background: #f472b6"></div>
+    <div class="box" style="border: 6px solid; border-color: #ef4444 #22c55e #3b82f6 #eab308; background: none"></div>
+    <div class="box" style="border: 4px dashed #6366f1; background: none"></div><div class="box" style="border: 5px double #0f172a; border-radius: 12px; background: #fde68a"></div></div></section>
+  <section><h2>Shadows</h2><div class="row" style="padding: 8px; gap: 20px">
+    <div class="box" style="box-shadow: 0 4px 10px rgba(0,0,0,.4); background: #fff"></div><div class="box" style="box-shadow: 0 0 0 4px #fbbf24, 0 0 14px 6px #f97316; border-radius: 10px"></div>
+    <div class="box" style="box-shadow: inset 0 3px 10px rgba(0,0,0,.6); border-radius: 14px"></div><b style="font-size: 26px; text-shadow: 2px 2px 3px #f43f5e">Text</b></div></section>
+  <section><h2>Gradients</h2><div class="row">
+    <div class="box" style="background: linear-gradient(45deg, #f43f5e, #fbbf24)"></div><div class="box" style="background: radial-gradient(circle at 30% 30%, #fff, #0ea5e9 70%); border-radius: 50%"></div>
+    <div class="box" style="background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red); border-radius: 50%"></div><div class="box" style="background: repeating-linear-gradient(45deg, #e2e8f0 0 6px, #94a3b8 6px 12px)"></div>
+    <b style="font-size: 30px; background: linear-gradient(90deg, #7c3aed, #ec4899); background-clip: text; -webkit-background-clip: text; color: transparent">Clip</b></div></section>
+  <section><h2>Transforms</h2><div class="row" style="padding: 10px; gap: 22px">
+    <div class="box" style="transform: rotate(20deg)">rotate</div><div class="box" style="transform: skewX(-15deg); background: #a3e635">skew</div><div class="box" style="transform: scale(.7); background: #fb923c">scale</div>
+    <div class="box" style="overflow: hidden; border-radius: 16px; transform: rotate(-10deg)"><div style="width: 80px; height: 28px; background: #1e293b"></div></div></div></section>
+  <section><h2>Opacity and stacking</h2><div style="position: relative; height: 90px">
+    <div class="box" style="position: absolute; left: 0; top: 0; background: red; opacity: .5"></div><div class="box" style="position: absolute; left: 30px; top: 20px; background: lime; opacity: .5"></div>
+    <div style="position: absolute; left: 120px; top: 6px; opacity: .5"><div class="box" style="background: blue"></div><div class="box" style="background: gold; margin: -30px 0 0 30px"></div></div></div></section>
+  <section><h2>Grid areas</h2><div class="tpl"><div style="grid-area: a">a</div><div style="grid-area: b">b</div><div style="grid-area: c">c</div><div style="grid-area: d">d</div></div></section>
+  <section><h2>Text</h2>Plain, <b>bold</b>, <i>italic</i>, <u>underlined</u>, <s>struck</s>, <code>code</code>, <a href="#top">a link</a>, H<sub>2</sub>O, x<sup>2</sup>, <span style="background: #fef08a; border-radius: 4px; padding: 0 4px">an inline box that wraps over lines</span>. Ελληνικά, Русский, 日本語, 🎉👍
+    <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">A long line that ends in an ellipsis because it does not fit in here</div></section>
+  <section><h2>Table</h2><table><tr><th>Name<th>Value<tr><td>alpha<td style="text-align: right">1<tr><td>beta<td style="text-align: right">22</table></section>
+  <section><h2>Scrolling</h2><div class="scroll"><ol style="margin: 0"><li>one<li>two<li>three<li>four<li>five<li>six<li>seven</ol></div></section>
+  <section><h2>Controls</h2><input value="Text field" size="12"> <input type="checkbox" checked> <input type="checkbox"> <input type="radio" name="r" checked> <input type="radio" name="r"><br>
+    <input type="range" value="30" style="width: 120px"> <select><option>First<option selected>Second</select><br><button>Button</button> <button disabled>Disabled</button> <progress value=".6"></progress></section>
+  <section><h2>Floats</h2><div class="box" style="float: left; margin: 0 10px 4px 0; border-radius: 50%; shape-outside: none"></div>Text flows around the floated circle on the left and continues below it once there is enough of it to fill the space, as this sentence shows.</section>
+  <section><h2>Animation</h2><div class="row"><div class="box" id="anim" style="animation: move 2s ease-in-out infinite alternate"></div></div><style>@keyframes move { to { transform: translateX(180px) rotate(180deg); background: #a855f7; border-radius: 50%; } }</style></section>
+</div>
+</body>
+</html>
